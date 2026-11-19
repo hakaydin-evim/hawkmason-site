@@ -3,75 +3,340 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Merhaba: Konuşarak Türkçe Öğren · Hawk &amp; Mason</title>
-    <meta name="description" content="Merhaba, seni ilk dersten Türkçe konuşturan bir iPhone uygulaması: kısa dersler, gerçek konuşmalar ve söylediğin her kelime için geri bildirim." />
+    <title>Merhaba · Yabancılar için konuşarak Türkçe, A1’den B1’e</title>
+    <meta name="description" content="Merhaba, yabancılara konuşarak Türkçe öğreten bir iPhone uygulaması: cümleyi duy, söyle, her kelimeyi işaretli gör. A1’den B1’e 181 ders, 39 sohbet." />
     <link rel="canonical" href="https://hawkmason.com/tr/merhaba" />
     <link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba" />
     <link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba" />
     <link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba" />
+    <meta property="og:title" content="Merhaba · Yabancılar için konuşarak Türkçe, A1’den B1’e" />
+    <meta property="og:description" content="Cümleyi duy, yüksek sesle söyle, her kelimeyi işaretli gör. A1’den B1’e 181 ders ve 39 sohbet; yanında kurmalı maskot Tako." />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hawkmason.com/tr/merhaba" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://hawkmason.com/assets/og/og-merhaba-tr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="iPhone’da Merhaba: Merhaba kelimesinin doğru işaretlendiği konuşma kartı ve Tako’lu ana ekran" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://hawkmason.com/assets/og/og-merhaba-tr.png" />
     <meta name="robots" content="index,follow" />
-    <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64" />
-    <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/styles.css?v=27" />
-    <script src="/app.js?v=25" defer></script>
+    <link rel="icon" href="/assets/merhaba/icon.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="/assets/merhaba/icon.png" />
+    <link rel="stylesheet" href="/styles.css?v=32" />
+    <style>
+      /* Page-only theme for Merhaba: the app's cream ground, its teal and Tako's orange.
+         Layout comes from the shared w-* product classes in styles.css. */
+      body.merhaba {
+        --w-bg: #FFF9F0;
+        --w-panel: #FFFFFF;
+        --w-azure: #0C8C80;
+        --w-azure-soft: #4A4360;
+        --w-ink: #2B2440;
+        --w-muted: #6F6883;
+        --w-line: #ECE5D8;
+        --mh-tako: #E8734A;
+        background: radial-gradient(1000px 520px at 78% -8%, rgba(18, 181, 166, 0.16), transparent 62%), var(--w-bg);
+        color: var(--w-ink);
+        font-family: var(--text);
+      }
+      body.merhaba .w-title, body.merhaba .w-card h3, body.merhaba h2 { color: var(--w-ink); }
+      body.merhaba .w-badge { background: rgba(18, 181, 166, 0.14); color: var(--w-azure); }
+      body.merhaba .w-card { box-shadow: 0 5px 0 var(--w-line); }
+      body.merhaba .w-phone { border: 6px solid #15131F; border-radius: 34px; box-shadow: 0 30px 60px -28px rgba(43, 36, 64, 0.55); }
+      body.merhaba a.sw-link { color: var(--w-azure); font-weight: 600; }
+      .nav--merhaba { background: rgba(255, 249, 240, 0.88); backdrop-filter: blur(16px); }
+      .nav--merhaba.is-scrolled { border-bottom: 1px solid var(--w-line); }
+      .nav--merhaba .brand-name, .nav--merhaba .back-arrow { color: var(--w-ink); }
+      .nav--merhaba .lang-switch a { color: var(--w-muted); }
+      .nav--merhaba .lang-switch a[aria-current="page"] { color: var(--w-ink); }
+      body.merhaba .foot { border-top: 1px solid var(--w-line); }
+      body.merhaba .foot .brand-name, body.merhaba .foot-links a { color: var(--w-ink); }
+      body.merhaba .foot-legal { color: var(--w-muted); }
+      .mh-soon { display: inline-flex; flex-direction: column; gap: 2px; padding: 12px 22px; border-radius: 14px; background: #15131F; color: #fff; }
+      .mh-soon small { font: 600 0.72rem/1.2 var(--text); letter-spacing: 0.04em; opacity: 0.75; }
+      .mh-soon b { font: 800 1.12rem/1.2 var(--display); }
+      .mh-free { display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 14px; border: 2px solid var(--w-line); background: #fff; color: var(--w-ink); font: 600 0.95rem/1.3 var(--text); }
+      .mh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 860px; margin: 0 auto; padding: 0 24px 64px; }
+      .mh-stats div { background: #fff; border: 2px solid var(--w-line); border-radius: 18px; padding: 16px 10px; text-align: center; }
+      .mh-stats b { display: block; font: 800 1.9rem/1.1 var(--display); color: var(--w-azure); }
+      .mh-stats span { color: var(--w-muted); font-size: 0.86rem; }
+      .sw-lead { color: var(--w-muted); line-height: 1.7; max-width: 62ch; margin: 12px auto 0; text-align: center; }
+      .sw-steps { list-style: none; counter-reset: step; padding: 0; margin: 30px auto 0; max-width: 860px; }
+      .sw-steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--w-line); line-height: 1.65; color: var(--w-muted); }
+      .sw-steps li:last-child { border-bottom: 1px solid var(--w-line); }
+      .sw-steps li::before { content: counter(step); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--mh-tako); color: #fff; font: 700 0.95rem/1 var(--text); }
+      .sw-steps b { color: var(--w-ink); font-weight: 700; display: block; }
+      .sw-rows { max-width: 860px; margin: 30px auto 0; }
+      .sw-row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--w-line); }
+      .sw-row:last-child { border-bottom: 1px solid var(--w-line); }
+      .sw-row dt { color: var(--w-ink); font-weight: 700; }
+      .sw-row dd { margin: 0; color: var(--w-muted); line-height: 1.65; }
+      .mh-shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 1000px; margin: 34px auto 0; }
+      .mh-shots--3 { grid-template-columns: repeat(3, 1fr); max-width: 780px; }
+      .mh-shots figure { margin: 0; }
+      .mh-shots img { width: 100%; height: auto; border-radius: 26px; border: 5px solid #15131F; box-shadow: 0 24px 50px -28px rgba(43, 36, 64, 0.55); }
+      .mh-shots figcaption { text-align: center; color: var(--w-muted); font-size: 0.88rem; line-height: 1.5; margin-top: 10px; }
+      .mh-shots figcaption b { display: block; color: var(--w-ink); font-weight: 700; }
+      .mh-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+      .mh-level { background: #fff; border: 2px solid var(--w-line); border-radius: 20px; padding: 22px; }
+      .mh-level > b { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--w-azure); color: #fff; font: 800 0.9rem/1 var(--display); }
+      .mh-level h3 { margin: 12px 0 6px; color: var(--w-ink); font-size: 1.08rem; }
+      .mh-level p { margin: 0; color: var(--w-muted); line-height: 1.65; font-size: 0.95rem; }
+      @media (max-width: 760px) {
+        .sw-row { grid-template-columns: 1fr; gap: 4px; }
+        .mh-stats { grid-template-columns: repeat(2, 1fr); }
+        .mh-shots, .mh-shots--3 { grid-template-columns: repeat(2, 1fr); }
+        .mh-shots--3 figure:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+        .mh-levels { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script src="/app.js?v=26" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Merhaba",
+  "alternateName": "Learn Turkish: Merhaba",
+  "url": "https://hawkmason.com/tr/merhaba",
+  "description": "Yabancılara A1’den B1’e konuşarak Türkçe öğreten, söylenen her kelimeye geri bildirim veren bir iPhone uygulaması.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "iOS",
+  "inLanguage": [
+    "en",
+    "es",
+    "ru",
+    "ar"
+  ],
+  "image": "https://hawkmason.com/assets/merhaba/icon.png",
+  "screenshot": [
+    "https://hawkmason.com/assets/merhaba/speak.webp",
+    "https://hawkmason.com/assets/merhaba/talk.webp",
+    "https://hawkmason.com/assets/merhaba/home.webp"
+  ],
+  "featureList": [
+    "Her cümleyi söyle, kelime kelime geri bildirim al",
+    "A1’den B1’e 60 ünitede 181 ders",
+    "Hedefli 39 canlandırma sohbeti",
+    "Kullanılacağı dersten hemen önce gelen dil bilgisi notları",
+    "İngilizce, İspanyolca, Rusça ve Arapça konuşanlara göre yazılmış okunuş rehberi",
+    "Kartlar, fiil desteleri ve hızlı tekrar",
+    "Seriler, rozetler, haftalık lig ve Ana Ekran araç takımları"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "İndirmesi ücretsiz, 10 ders ücretsiz. Merhaba Pro, uygulama içinden alınan isteğe bağlı bir aboneliktir."
+  },
+  "publisher": {
+    "@id": "https://hawkmason.com/#organization"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Başlamak için Türkçe bilmek gerekir mi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. İlk ünite alfabenin seslerini öğretir, ikincisi “Merhaba” ile başlar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kurs nereye kadar gidiyor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A1’den B1’e: 60 ünitede 181 ders ve 39 sohbet. Selamlaşmadan hikâye anlatmaya, fikir söylemeye, bir şikâyeti ya da iş görüşmesini yürütmeye kadar götürür."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Uygulama hangi dillerde?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "İngilizce, İspanyolca, Rusça ve Arapça. iPhone’un dilini izler, başka dillerde İngilizce açılır. Öğrenilen, duyulan ve söylenen her zaman Türkçedir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Telaffuz geri bildirimi nasıl çalışıyor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cümleyi söylersin, uygulama duyduğunu cümleyle kelime kelime karşılaştırır. Tanıdığı kelimeler yeşile, diğerleri kırmızıya döner; neyi tekrar edeceğini bilirsin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Merhaba ücretsiz mi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "İndirmesi ücretsizdir; on ders ve iki sohbet ücretsiz kalır. Gerisini isteğe bağlı bir abonelik olan Merhaba Pro açar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Android sürümü var mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Henüz yok. Merhaba iPhone içindir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Merhaba’nın bir diziyle bağlantısı var mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. Bazı dersler Türk dizilerinde duyulan türden bir dili öğretir ve birkaç ders notu bağlam için bir dizinin adını anar. Merhaba bunların hiçbiriyle bağlantılı değildir ve onlardan görüntü ya da diyalog içermez."
+      }
+    }
+  ]
+}
+    </script>
   </head>
-  <body class="umbrella legal" data-page="legal">
-    <header class="nav" data-nav>
-      <a class="brand" href="/tr/" aria-label="Hawk &amp; Mason Studios ana sayfa">
+  <body class="merhaba" data-page="merhaba">
+    <div class="veil" data-veil aria-hidden="true" style="background:#FFF9F0"></div>
+
+    <header class="nav nav--merhaba" data-nav>
+      <a class="brand" href="/tr/" data-back data-veil="#14161B" aria-label="Hawk &amp; Mason Studios’a dön">
+        <span class="back-arrow" aria-hidden="true">←</span>
         <img class="brand-mark" src="/assets/hawk-mason-mark.webp" alt="" width="477" height="621" />
-        <span class="brand-name">Hawk <span class="amp">&amp;</span> Mason<span class="brand-suffix">Studios</span></span>
+        <span class="brand-name">Hawk <span class="amp">&amp;</span> Mason</span>
       </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="/tr/merhaba-support">Destek</a>
-      </nav>
-      <nav class="lang-switch" aria-label="Dil / Language">
-        <a href="/tr/merhaba" hreflang="tr" lang="tr" data-set-lang="tr" aria-current="page" aria-label="Türkçe">TR</a>
-        <a href="/merhaba" hreflang="en" lang="en" data-set-lang="en" aria-label="English">EN</a>
-      </nav>
+      <div class="nav-store nav-store--lang">
+        <nav class="lang-switch" aria-label="Language / Dil">
+          <a href="/tr/merhaba" hreflang="tr" lang="tr" data-set-lang="tr" aria-current="page" aria-label="Türkçe">TR</a>
+          <a href="/merhaba" hreflang="en" lang="en" data-set-lang="en" aria-label="English">EN</a>
+        </nav>
+      </div>
     </header>
 
-    <main class="legal-main">
-      <h1>Merhaba: Türkçe Öğren</h1>
-      <p class="legal-updated">iPhone için. Çok yakında App Store'da.</p>
+    <main>
+      <section class="w-hero">
+        <div>
+          <span class="w-badge">iPhone’da Türkçe öğren</span>
+          <h1 class="w-title">Merhaba</h1>
+          <p class="w-lede">İlk dersten itibaren Türkçe konuş.</p>
+          <p class="w-sub">Merhaba, Türkçe öğrenmek isteyen yabancılar için. Bir cümle duyarsın, yüksek sesle söylersin ve hangi kelimelerin doğru çıktığını hemen görürsün. Önce uzun dil bilgisi anlatımı yok: konuşursun, sonra neden öyle olduğunu görürsün.</p>
+          <p class="w-sub">Pervaneli küçük kurmalı oyuncak Tako, her sohbette karşı tarafı oynar ve seni geri getirir.</p>
+          <div class="store-row">
+            <span class="mh-soon"><small>Çok yakında</small><b>App Store</b></span>
+            <span class="mh-free">10 ders ücretsiz, hesap yok</span>
+          </div>
+          <p class="g-hero-meta" style="color: var(--w-muted);">
+            iPhone · English, Español, Русский, العربية ·
+            <!--email_off--><a class="sw-link" href="mailto:hello@hawkmason.com?subject=Merhaba">hello@hawkmason.com</a><!--email_on-->
+          </p>
+        </div>
+        <div class="w-hero-art" aria-hidden="true">
+          <div class="w-phone w-phone-back"><img src="/assets/merhaba/home.webp" alt="" width="600" height="1304" decoding="async" style="height:auto" /></div>
+          <div class="w-phone w-phone-front"><img src="/assets/merhaba/speak.webp" alt="" width="600" height="1304" decoding="async" style="height:auto" /></div>
+        </div>
+      </section>
 
-      <p class="legal-lede">
-        Merhaba seni ilk dersten Türkçe konuşturur. Bir cümle duyarsın, yüksek
-        sesle söylersin ve hangi kelimelerin doğru çıktığını görürsün. Pervaneli
-        küçük bir kurmalı oyuncak olan Tako da yol boyunca sana eşlik eder.
-      </p>
+      <div class="mh-stats"><div><b>181</b><span>ders</span></div><div><b>60</b><span>ünite, A1’den B1’e</span></div><div><b>39</b><span>sohbet</span></div><div><b>4</b><span>uygulama dili</span></div></div>
 
-      <h2>Uygulamada neler yaparsın</h2>
-      <ul>
-        <li><strong>Konuş.</strong> Her ders cümleyi söylemeni ister, sonra doğru söylediğin her kelimeyi işaretler.</li>
-        <li><strong>Önce sesleri öğren.</strong> Bir başlangıç ünitesi, İngilizcede bulunmayan altı Türkçe harfi anlatır.</li>
-        <li><strong>Sohbet et.</strong> Çay söyle, dolmuşa bin, otele giriş yap ya da çarşıda pazarlık et; karşı tarafı Tako oynar.</li>
-        <li><strong>Dil bilgisini yol üstünde kap.</strong> Dersten önceki kısa notlar, ekler ve ünlü uyumu gibi konuları birer birer açıklar.</li>
-        <li><strong>Dizilerdeki gibi konuş.</strong> Bazı üniteler baştan sona dizilerde duyduğun Türkçeye ayrılmıştır: aşk, tartışmalar, saray entrikaları ve sert konuşmalar.</li>
-        <li><strong>Tekrar et.</strong> Kelime kartları, geçmiş, şimdiki ve gelecek zaman için fiil desteleri ve en az çalıştıklarının hızlı tekrarı.</li>
-      </ul>
+      <section class="w-feat" id="how">
+        <div class="section-head section-head--center">
+          <h2>Bir ders nasıl işler</h2>
+          <p class="sw-lead">Her ders yüksek sesle söylemek üzerine kurulu. Bir ders yaklaşık beş dakika sürer.</p>
+        </div>
+        <ol class="sw-steps">
+          <li><div><b>Dinle</b>Tako cümleyi Türkçe söyler. Yavaş duymak için tekrar dokun; ipucu istersen “sounds like” satırını oku.</div></li>
+          <li><div><b>Yüksek sesle söyle</b>Mikrofona dokun ve tekrar et. Uygulama cümlenin tamamını bitirmeni bekler.</div></li>
+          <li><div><b>Her kelimeyi işaretli gör</b>Her kelime yeşile ya da kırmızıya döner; neyi yeniden deneyeceğini tam olarak bilirsin. Ardından cümleyi kulaktan seçer ve kelimelerinden kurarsın.</div></li>
+        </ol>
+      </section>
 
-      <h2>Ücretsiz ve Pro</h2>
-      <p>
-        On ders ücretsizdir: sesler ünitesi ile ilk ünitenin tamamı, ayrıca
-        üç başka üniteden birer tanıtım dersi; bunlara iki konuşma da dahildir.
-        Geri kalan her şeyi Merhaba Pro açar. Merhaba Pro, aylık ya da yıllık
-        alınabilen isteğe bağlı bir aboneliktir; fiyatı satın almadan önce
-        uygulamada gösterilir.
-      </p>
+      <section class="w-feat" id="inside">
+        <div class="section-head section-head--center">
+          <h2>İçinde neler var</h2>
+          <p class="sw-lead">Seni konuşturmak ve konuşmaya devam ettirmek için kurulmuş tek bir kurs.</p>
+        </div>
+        <div class="w-grid">
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🎙️</span><h3>Önce konuşma</h3><p>Her cümle, senin söylediğin bir cümledir. Geri bildirim belirsiz bir puan değil, kelime kelimedir.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🔤</span><h3>Her şeyden önce sesler</h3><p>İngilizcede olmayan altı Türkçe harf için bir başlangıç ünitesi: ç, ş, ı, ö, ü ve ğ.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">💬</span><h3>39 sohbet</h3><p>Çay söyle, ev kirala, arızalı telefonu iade et, iş görüşmesine gir. Her birinin tutturulacak hedefleri var ve Tako cevap verir.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🧩</span><h3>Zamanında gelen dil bilgisi</h3><p>Her seferinde tek bir konu, kullanılacağı dersten hemen önce: ekler, ünlü uyumu, geçmiş ve gelecek, “-se” ve “-diği halde”.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">📺</span><h3>Dizilerin Türkçesi</h3><p>Dizilerde duyulan dile ayrılmış üniteler: aşk, tartışma, saray entrikası, olay örgüsü.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🃏</span><h3>Hatırlayan kartlar</h3><p>Her ders aynı zamanda bir destedir. Bildiklerini işaretle, yalnızca öğrenmekte olduklarını çalış. Fiil desteleri geçmiş, şimdiki ve gelecek zamanı kapsar.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🆘</span><h3>Türkçe çok hızlı gelince</h3><p>En gerekli anlar için erken bir ünite: “Anlamadım”, “Daha yavaş lütfen”, “Bunun Türkçesi ne?”</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">🏆</span><h3>Haftalık lig</h3><p>Her ders XP kazandırır. Her pazartesi sıfırlanan tabloda diğer öğrenenlerle yarış. İsteğe bağlıdır ve Game Center kullanır.</p></div>
+          <div class="w-card"><span class="w-ic" aria-hidden="true">📲</span><h3>Ana Ekranında</h3><p>Araç takımları günün cümlesini ve serini gösterir.</p></div>
+        </div>
+      </section>
 
-      <h2>Gizliliğin</h2>
-      <p>
-        Hesap yok, reklam yok, takip yok. Derslerin ve ilerlemen iPhone'unda tutulur. Ayrıntılar
-        <a href="/tr/merhaba-privacy">gizlilik politikasında</a>.
-      </p>
+      <section class="w-feat" id="course">
+        <div class="section-head section-head--center">
+          <h2>İlk kelimeden B1’e</h2>
+          <p class="sw-lead">Üç seviyede altmış ünite. Baştan başla ya da sana uyan seviyeye in.</p>
+        </div>
+        <div class="mh-levels">
+          <div class="mh-level"><b>A1</b><h3>Başlangıç · 22 ünite</h3><p>Sesler, selamlaşma, kafe ve çarşı, sayılar ve saat, aile, yol tarifi, günlük hayat ve dizi üniteleri.</p></div>
+          <div class="mh-level"><b>A2</b><h3>Temel · 18 ünite</h3><p>Geçmiş ve gelecek, günlük rutin, kıyafet alışverişi, bilet ve gecikmeler, telefon, iş ve okul, yemek, hava, davetler, gereklilik ve izin.</p></div>
+          <div class="mh-level"><b>B1</b><h3>Orta · 20 ünite</h3><p>-miş ile duyulan geçmiş, aktarma, sıfat-fiiller, “-se” ve “keşke”, edilgen ve ettirgen, şikâyet, iş hayatı, deyimler, resmî ve samimi Türkçe.</p></div>
+        </div>
+      </section>
 
-      <div class="legal-callout">
-        <p>
-          Sorun mu var? <!--email_off--><a href="mailto:hello@hawkmason.com?subject=Merhaba%20">hello@hawkmason.com</a><!--email_on--> adresine yaz ya da <a href="/tr/merhaba-support">destek</a> sayfasına bak.
-        </p>
-      </div>
+      <section class="w-feat" id="languages">
+        <div class="section-head section-head--center">
+          <h2>Öğrenenin kendi dilinde anlatım</h2>
+          <p class="sw-lead">Uygulama iPhone’un dilini izler. Anlamlar, dil bilgisi notları ve okunuş rehberi o dili konuşanlara göre, o dilin kendi yazısıyla yazılmıştır. Duyulan ve söylenen ise her zaman Türkçedir. Uygulamanın Türkçe arayüzü yoktur; Türkçe öğrenenler içindir.</p>
+        </div>
+        <div class="mh-shots">
+          <figure><img src="/assets/merhaba/speak.webp" alt="İngilizce konuşma kartı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>English</b>sounds like MEHR-hah-bah</figcaption></figure>
+          <figure><img src="/assets/merhaba/speak-es.webp" alt="İspanyolca konuşma kartı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>Español</b>suena como MER-ha-ba</figcaption></figure>
+          <figure><img src="/assets/merhaba/speak-ru.webp" alt="Rusça konuşma kartı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>Русский</b>звучит как МЕР-ха-ба</figcaption></figure>
+          <figure><img src="/assets/merhaba/speak-ar.webp" alt="Arapça konuşma kartı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>العربية</b>Arap harfleriyle yazılır</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="w-feat" id="tako">
+        <div class="section-head section-head--center">
+          <h2>Devam ettirmek için yapıldı</h2>
+          <p class="sw-lead">Günde birkaç dakika birikir. Tako bunu fark etmeni sağlar.</p>
+        </div>
+        <div class="mh-shots">
+          <figure><img src="/assets/merhaba/talk.webp" alt="Tako ile kafe sohbeti ve hedef sayacı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>Hedefli sohbetler</b>Her satırı söyleyince işaretlenir.</figcaption></figure>
+          <figure><img src="/assets/merhaba/streak.webp" alt="30 günlük seri kutlaması" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>Seriler ve dondurma</b>Bir gün kaçarsa dondurma kurtarır.</figcaption></figure>
+          <figure><img src="/assets/merhaba/badges.webp" alt="Rozetler ekranı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>15 rozet</b>Hepsinin adı Türkçe.</figcaption></figure>
+          <figure><img src="/assets/merhaba/recap.webp" alt="Haftalık özet ekranı" width="600" height="1304" loading="lazy" decoding="async" /><figcaption><b>Haftan</b>Her pazartesi bir özet.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="w-feat" id="plain">
+        <div class="section-head section-head--center">
+          <h2>Açıkça</h2>
+        </div>
+        <dl class="sw-rows">
+          <div class="sw-row"><dt>Ücretsiz olan</dt><dd>On ders ve iki sohbet, istediğin kadar. Hesap yok, reklam yok.</dd></div>
+          <div class="sw-row"><dt>Pro ne ekler</dt><dd>Bütün dersler, sohbetler ve kart desteleri. Merhaba Pro, uygulama içinden alınan isteğe bağlı aylık ya da yıllık bir aboneliktir. Amerika Birleşik Devletleri’nde aylık 11,99 ABD doları ya da bir haftalık ücretsiz denemeyle yıllık 59,99 ABD dolarıdır; diğer ülkelerdeki fiyat satın almadan önce uygulamada gösterilir.</dd></div>
+          <div class="sw-row"><dt>Sesin</dt><dd>Konuşma alıştırmasında sesini yazıya Apple’ın konuşma tanıma hizmeti çevirir; uygulama böylece kontrol eder. Ses kaydı bize ulaşmaz, biz de saklamayız.</dd></div>
+          <div class="sw-row"><dt>Verilerin</dt><dd>Hesap yok, reklam yok, takip yok. İlerlemen iPhone’unda tutulur; ne kadar ilerlediğinin kısa ve kimliksiz bir özeti yeni dersleri planlamamıza yardım eder. Ayrıntılar <a class="sw-link" href="/tr/merhaba-privacy">gizlilik politikasında</a>.</dd></div>
+          <div class="sw-row"><dt>Yeni dersler</dt><dd>Dersler uygulama güncellemesi gerekmeden eklenebilir; kurs büyümeye devam eder.</dd></div>
+        </dl>
+      </section>
+
+      <section class="w-feat" id="questions">
+        <div class="section-head section-head--center">
+          <h2>Sık sorulanlar</h2>
+        </div>
+        <dl class="sw-rows">
+          <div class="sw-row"><dt>Başlamak için Türkçe bilmek gerekir mi?</dt><dd>Hayır. İlk ünite alfabenin seslerini öğretir, ikincisi “Merhaba” ile başlar.</dd></div>
+          <div class="sw-row"><dt>Kurs nereye kadar gidiyor?</dt><dd>A1’den B1’e: 60 ünitede 181 ders ve 39 sohbet. Selamlaşmadan hikâye anlatmaya, fikir söylemeye, bir şikâyeti ya da iş görüşmesini yürütmeye kadar götürür.</dd></div>
+          <div class="sw-row"><dt>Uygulama hangi dillerde?</dt><dd>İngilizce, İspanyolca, Rusça ve Arapça. iPhone’un dilini izler, başka dillerde İngilizce açılır. Öğrenilen, duyulan ve söylenen her zaman Türkçedir.</dd></div>
+          <div class="sw-row"><dt>Telaffuz geri bildirimi nasıl çalışıyor?</dt><dd>Cümleyi söylersin, uygulama duyduğunu cümleyle kelime kelime karşılaştırır. Tanıdığı kelimeler yeşile, diğerleri kırmızıya döner; neyi tekrar edeceğini bilirsin.</dd></div>
+          <div class="sw-row"><dt>Merhaba ücretsiz mi?</dt><dd>İndirmesi ücretsizdir; on ders ve iki sohbet ücretsiz kalır. Gerisini isteğe bağlı bir abonelik olan Merhaba Pro açar.</dd></div>
+          <div class="sw-row"><dt>Android sürümü var mı?</dt><dd>Henüz yok. Merhaba iPhone içindir.</dd></div>
+          <div class="sw-row"><dt>Merhaba’nın bir diziyle bağlantısı var mı?</dt><dd>Hayır. Bazı dersler Türk dizilerinde duyulan türden bir dili öğretir ve birkaç ders notu bağlam için bir dizinin adını anar. Merhaba bunların hiçbiriyle bağlantılı değildir ve onlardan görüntü ya da diyalog içermez.</dd></div>
+        </dl>
+      </section>
     </main>
 
     <footer class="foot">
@@ -79,11 +344,11 @@
         <img class="brand-mark" src="/assets/hawk-mason-mark.webp" alt="" width="477" height="621" />
         <span class="brand-name">Hawk <span class="amp">&amp;</span> Mason Studios</span>
       </div>
-      <nav class="foot-links" aria-label="Alt menü">
-        <a href="/tr/merhaba">Merhaba</a>
-        <a href="/tr/merhaba-privacy">Gizlilik Politikası</a>
-        <a href="/tr/merhaba-terms">Kullanım Koşulları</a>
+      <nav class="foot-links" aria-label="Footer">
         <a href="/tr/merhaba-support">Destek</a>
+        <a href="/tr/merhaba-privacy">Gizlilik</a>
+        <a href="/tr/merhaba-terms">Şartlar</a>
+        <a href="mailto:hello@hawkmason.com">İletişim</a>
         <a href="/tr/">Stüdyo</a>
       </nav>
       <p class="foot-legal">© 2026 Hawk &amp; Mason Studios. Tüm hakları saklıdır.</p>
