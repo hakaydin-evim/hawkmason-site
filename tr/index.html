@@ -68,6 +68,12 @@
       .card-media--bogaz img { border: 1px solid rgba(201, 212, 230, 0.16); box-shadow: 0 24px 50px -20px rgba(0,0,0,.8), 0 0 60px -20px rgba(64, 140, 190, 0.45); }
       .card-go--akce { color: #E9B949; }
       .pill--akce { background: rgba(233, 185, 73, 0.15); color: #E9B949; }
+      /* Merhaba card: the app's cream ground and its teal (same block as index.html). */
+      .game-card--merhaba { cursor: pointer; background: linear-gradient(165deg, #FFF6E3, #DCF3EC); }
+      .game-card--merhaba:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+      .game-card--merhaba:hover .card-media img { transform: translateY(-6px) scale(1.02); }
+      .card-go--teal { color: #0E8F7E; }
+      .pill--teal { background: rgba(20, 170, 150, 0.16); color: #0E8F7E; }
     </style>
   </head>
   <body class="umbrella" data-page="home">
@@ -241,6 +247,20 @@
             </div>
           </a>
 
+          <a class="game-card game-card--merhaba" href="/tr/merhaba"
+             data-portal data-veil="#FFF6E3" data-enter="merhaba">
+            <div class="card-media">
+              <img src="/assets/merhaba/speak.webp" alt="Merhaba: “Merhaba” kelimesinin söylendiği bir konuşma dersi ve kurmalı maskot Tako" width="600" height="1304" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <span class="pill pill--teal">Uygulama · Çok yakında</span>
+              <h3>Merhaba</h3>
+              <p class="card-sub" lang="en">Learn Turkish: Merhaba</p>
+              <p>Seni ilk dersten Türkçe konuşturan bir iPhone uygulaması. Bir cümle duyarsın, yüksek sesle söylersin ve hangi kelimelerin doğru çıktığını görürsün. Çay söyle, dolmuşa bin ya da çarşıda pazarlık et; karşı tarafı pervaneli küçük kurmalı oyuncak Tako oynar. On ders ve iki konuşma ücretsiz. Hesap yok, reklam yok; ilerlemen iPhone'unda kalır. Çok yakında App Store'da.</p>
+              <span class="card-go card-go--teal">Uygulamaya bak <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
         </div>
         <p class="games-foot">Atölyede daha fazlası var: yeni küçük dünyalar hep yapım aşamasında.</p>
       </section>
@@ -301,6 +321,7 @@
           <a href="/emlak-krali">Emlak Kralı</a>
           <a href="/tr/wirelit">Wirelit</a>
           <a href="/tr/ittako">Ittako</a>
+          <a href="/tr/merhaba">Merhaba</a>
         </div>
         <div class="foot-col">
           <h4>Stüdyo</h4>

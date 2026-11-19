@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hawkmason.com/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/" />
   </url>
   <url>
     <loc>https://hawkmason.com/tr/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/" />
@@ -82,16 +82,59 @@
   </url>
   <url>
     <loc>https://hawkmason.com/merhaba</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba" />
+  </url>
+  <url>
+    <loc>https://hawkmason.com/tr/merhaba</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba" />
   </url>
   <url>
     <loc>https://hawkmason.com/merhaba-privacy</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-privacy" />
+  </url>
+  <url>
+    <loc>https://hawkmason.com/tr/merhaba-privacy</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-privacy" />
   </url>
   <url>
     <loc>https://hawkmason.com/merhaba-terms</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-terms" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-terms" />
+  </url>
+  <url>
+    <loc>https://hawkmason.com/tr/merhaba-terms</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-terms" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-terms" />
   </url>
   <url>
     <loc>https://hawkmason.com/merhaba-support</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-support" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-support" />
+  </url>
+  <url>
+    <loc>https://hawkmason.com/tr/merhaba-support</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/merhaba-support" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/merhaba-support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/merhaba-support" />
   </url>
   <url>
     <loc>https://hawkmason.com/crewops</loc>

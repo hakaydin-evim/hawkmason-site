@@ -11,7 +11,7 @@
       try { if (localStorage.getItem('hm-lang') === 'tr' && !/[?&]lang=en\b/.test(location.search)) location.replace('/tr/' + location.hash); } catch (e) {}
     </script>
     <title>Hawk &amp; Mason Studios — Mobile games &amp; apps</title>
-    <meta name="description" content="Hawk & Mason Studios is an independent maker of polished mobile games and apps — Sugar Tiles, Ittako, Wirelit, Crewops and Pondr — and of the Crewops Aviation Platform for airlines." />
+    <meta name="description" content="Hawk & Mason Studios is an independent maker of polished mobile games and apps: Sugar Tiles, Ittako, Wirelit, Crewops, Pondr and the Crewops Aviation Platform." />
     <link rel="canonical" href="https://hawkmason.com/" />
     <link rel="alternate" hreflang="en" href="https://hawkmason.com/" />
     <link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/" />
@@ -59,7 +59,8 @@
             { "@type": "ListItem", "position": 5, "name": "Pondr", "url": "https://hawkmason.com/pondr/" },
           { "@type": "ListItem", "position": 6, "name": "Wirelit", "url": "https://hawkmason.com/wirelit" },
             { "@type": "ListItem", "position": 7, "name": "Estate King: Istanbul", "url": "https://hawkmason.com/emlak-krali" },
-            { "@type": "ListItem", "position": 8, "name": "Sortwell", "url": "https://hawkmason.com/sortwell" }
+            { "@type": "ListItem", "position": 8, "name": "Sortwell", "url": "https://hawkmason.com/sortwell" },
+            { "@type": "ListItem", "position": 9, "name": "Merhaba", "url": "https://hawkmason.com/merhaba" }
           ]
         },
         {
@@ -94,6 +95,12 @@
       .card-media--bogaz img { border: 1px solid rgba(201, 212, 230, 0.16); box-shadow: 0 24px 50px -20px rgba(0,0,0,.8), 0 0 60px -20px rgba(64, 140, 190, 0.45); }
       .card-go--akce { color: #E9B949; }
       .pill--akce { background: rgba(233, 185, 73, 0.15); color: #E9B949; }
+      /* Merhaba card: the app's cream ground and its teal (product page: merhaba.html). */
+      .game-card--merhaba { cursor: pointer; background: linear-gradient(165deg, #FFF6E3, #DCF3EC); }
+      .game-card--merhaba:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+      .game-card--merhaba:hover .card-media img { transform: translateY(-6px) scale(1.02); }
+      .card-go--teal { color: #0E8F7E; }
+      .pill--teal { background: rgba(20, 170, 150, 0.16); color: #0E8F7E; }
     </style>
   </head>
   <body class="umbrella" data-page="home">
@@ -265,6 +272,20 @@
             </div>
           </a>
 
+          <a class="game-card game-card--merhaba" href="merhaba"
+             data-portal data-veil="#FFF6E3" data-enter="merhaba">
+            <div class="card-media">
+              <img src="assets/merhaba/speak.webp" alt="Merhaba: a speaking lesson with the word Merhaba and Tako, the wind-up mascot" width="600" height="1304" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <span class="pill pill--teal">App · Coming soon</span>
+              <h3>Merhaba</h3>
+              <p class="card-sub">Learn Turkish: Merhaba</p>
+              <p>An iPhone app that gets you speaking Turkish from the first lesson. You hear a phrase, say it out loud, and see which words came out right. Order tea, ride a dolmuş or haggle at the bazaar with Tako, a small wind-up toy with a propeller, playing the other side. Ten lessons and two conversations are free. No account and no advertising; your progress stays on your iPhone. Coming soon to the App Store.</p>
+              <span class="card-go card-go--teal">See the app <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
         </div>
         <p class="games-foot">More in the workshop — new small worlds are always in the making.</p>
       </section>
@@ -322,6 +343,7 @@
           <a href="emlak-krali#en">Estate King</a>
           <a href="wirelit">Wirelit</a>
           <a href="ittako">Ittako</a>
+          <a href="merhaba">Merhaba</a>
         </div>
         <div class="foot-col">
           <h4>Studio</h4>
