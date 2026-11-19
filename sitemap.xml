@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hawkmason.com/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/" />
   </url>
   <url>
     <loc>https://hawkmason.com/tr/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://hawkmason.com/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://hawkmason.com/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawkmason.com/" />
@@ -165,6 +165,14 @@
   <url>
     <loc>https://hawkmason.com/emlak-krali-support</loc>
     <lastmod>2026-11-07</lastmod>
+  </url>
+  <url>
+    <loc>https://hawkmason.com/wirelit-privacy</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://hawkmason.com/wirelit-support</loc>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://hawkmason.com/pondr/</loc>
