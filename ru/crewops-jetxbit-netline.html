@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ростер JetXBit и NetLine/CrewLink в телефоне — Crewops</title>
+    <meta name="description" content="Как получить ростер экипажа из JetXBit или NetLine/CrewLink на iPhone или Android: один вход, автоматическое обновление, изменения в плане видны сразу, лимиты и отдых считаются в телефоне." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://hawkmason.com/ru/crewops/jetxbit-netline-roster" />
+    <link rel="alternate" hreflang="en" href="https://hawkmason.com/crewops/jetxbit-netline-roster" />
+    <link rel="alternate" hreflang="ru" href="https://hawkmason.com/ru/crewops/jetxbit-netline-roster" />
+    <link rel="alternate" hreflang="x-default" href="https://hawkmason.com/crewops/jetxbit-netline-roster" />
+    <meta name="apple-itunes-app" content="app-id=6811512361" />
+    <meta property="og:site_name" content="Hawk &amp; Mason Studios" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Ростер JetXBit и NetLine/CrewLink в телефоне" />
+    <meta property="og:description" content="Один вход — и ростер обновляется сам. Изменения показаны рядом со старым временем, лимиты и отдых считаются в телефоне." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hawkmason.com/ru/crewops/jetxbit-netline-roster" />
+    <meta property="og:image" content="https://hawkmason.com/assets/crewops/roster.png?v=3" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "@id": "https://hawkmason.com/ru/crewops/jetxbit-netline-roster#howto",
+   "name": "Как получить ростер JetXBit или NetLine/CrewLink в телефон",
+   "inLanguage": "ru",
+   "dateModified": "2026-11-22",
+   "publisher": { "@id": "https://hawkmason.com/#studio" },
+   "tool": [{ "@type": "HowToTool", "name": "Crewops для iPhone, iPad и Android" }],
+   "step": [
+    { "@type": "HowToStep", "name": "Установите Crewops", "text": "Установите Crewops из App Store или Google Play. Регистрироваться не нужно." },
+    { "@type": "HowToStep", "name": "Откройте синхронизацию ростера", "text": "Откройте Profile, затем Roster sync, и выберите свою авиакомпанию. Если её нет в списке, введите адрес портала." },
+    { "@type": "HowToStep", "name": "Войдите один раз", "text": "Введите логин или код члена экипажа и пароль, выданные авиакомпанией. В JetXBit при первом входе введите код, который портал пришлёт на почту." },
+    { "@type": "HowToStep", "name": "Ростер обновляется сам", "text": "Приложение загружает ростер, читает его и обновляет при открытии, не чаще раза в 6 часов. Изменённое время показано зачёркнутым рядом с новым." }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "ru",
+   "mainEntity": [
+    { "@type": "Question", "name": "Видит ли Crewops мой пароль от портала?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Нет. Пароль хранится в защищённом хранилище телефона и отправляется только на портал вашей авиакомпании. Сервера Crewops и учётной записи нет." } },
+    { "@type": "Question", "name": "Почему JetXBit просит код из письма?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Портал присылает код при каждом входе по паролю. Crewops хранит сессию портала на устройстве, поэтому код нужен при первом входе и когда сессия заканчивается, а не при каждом обновлении." } },
+    { "@type": "Question", "name": "Что если NetLine не отдаёт ростер, пока я не подтвержу изменение?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CrewLink может удерживать план до подтверждения изменения. Crewops показывает вам уведомление, и вы подтверждаете его сами в приложении — так же, как на портале. Приложение никогда не подтверждает за вас." } },
+    { "@type": "Question", "name": "Считает ли Crewops российские нормы рабочего времени экипажей?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Пока нет. Лимиты считаются по EASA ORO.FTL (также UK CAA и SHGM) и FAA Part 117. Ростер, налёт, логбук и карта маршрутов работают независимо от норм." } }
+   ]
+  }
+ ]
+}
+    </script>
+    <link rel="icon" href="/assets/crewops/icon.png?v=2" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/styles.css?v=33" />
+    <script src="/app.js?v=25" defer></script>
+    <style>
+      .prose { max-width: 760px; margin: 0 auto; padding: 0 20px; color: var(--w-ink); line-height: 1.6; }
+      .prose h2 { color: #fff; margin-top: 2.2em; }
+      .prose p, .prose li { color: var(--w-ink); }
+      .prose a { color: var(--w-azure); }
+      .steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 12px; }
+      .steps li { counter-increment: s; background: var(--w-panel); border: 1px solid var(--w-line); border-radius: 16px; padding: 16px 16px 16px 58px; position: relative; }
+      .steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--w-azure); color: #071019; font-weight: 700; display: grid; place-items: center; }
+      .shot { display: block; max-width: 280px; width: 100%; margin: 20px auto; border-radius: 28px; border: 1px solid var(--w-line); }
+      .note { font-size: 0.85rem; color: var(--w-muted); }
+      .lang { display: flex; gap: 10px; justify-content: flex-end; font-size: 0.85rem; }
+      .lang a { color: var(--w-muted); text-decoration: none; }
+      .lang a[aria-current] { color: #fff; }
+    </style>
+  </head>
+  <body class="crew" data-page="crewops">
+    <header class="nav nav--crew" data-nav>
+      <a class="brand" href="/crewops" aria-label="Crewops">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <img class="brand-mark" src="/assets/hawk-mason-mark.webp" alt="" width="477" height="621" />
+        <span class="brand-name">Hawk <span class="amp">&amp;</span> Mason</span>
+      </a>
+      <div class="nav-store">
+        <a class="store-btn store-btn--azure" href="/crewops#download">Скачать Crewops</a>
+      </div>
+    </header>
+    <main>
+      <section class="w-hero" style="grid-template-columns: 1fr;">
+        <div class="prose" style="padding: 0;">
+          <nav class="lang" aria-label="Язык">
+            <a href="/ru/crewops/jetxbit-netline-roster" hreflang="ru" lang="ru" aria-current="page">RU</a>
+            <a href="/crewops/jetxbit-netline-roster" hreflang="en" lang="en">EN</a>
+          </nav>
+          <span class="w-badge">Инструкция · порталы экипажа</span>
+          <h1 class="w-title" style="font-size: clamp(2rem, 6vw, 3.2rem);">Ваш ростер из JetXBit или NetLine в телефоне</h1>
+          <p class="w-sub">Если авиакомпания публикует ростер на портале JetXBit или NetLine/CrewLink, больше не нужно открывать его в браузере. Войдите один раз в Crewops: ростер придёт в телефон, будет обновляться сам и покажет, что изменилось.</p>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>Четыре шага</h2>
+        <ol class="steps">
+          <li><strong>Установите Crewops</strong> из App Store (iPhone, iPad) или Google Play (Android). Регистрироваться не нужно.</li>
+          <li><strong>Откройте Profile → Roster sync</strong> и выберите авиакомпанию. Если её нет в списке, введите адрес портала, который вы обычно открываете в браузере.</li>
+          <li><strong>Войдите один раз.</strong> NetLine/CrewLink принимает код члена экипажа и пароль. JetXBit — логин и пароль портала, а при первом входе ещё и код, который портал пришлёт на почту.</li>
+          <li><strong>Дальше всё само.</strong> Crewops загружает ростер и читает его. С включённым автообновлением ростер обновляется при открытии приложения, не чаще раза в 6 часов.</li>
+        </ol>
+        <img class="shot" src="/assets/crewops/roster.webp?v=3" alt="Экран ростера Crewops: месяц рейсов, прочитанный с портала экипажа" width="552" height="1199" loading="lazy" />
+
+        <h2>Что вы получаете</h2>
+        <ul>
+          <li><strong>Изменения рядом со старым.</strong> Когда авиакомпания переносит рейс, старое время зачёркнуто рядом с новым — видно, что и когда поменялось.</li>
+          <li><strong>Налёт за день, месяц и год.</strong> Часы считаются сами, логбук ведётся автоматически, с экспортом в CSV.</li>
+          <li><strong>Карта маршрутов.</strong> Все ваши рейсы за месяц или год на одной карте.</li>
+          <li><strong>Усталость и советы.</strong> Оценка усталости по шкале Samn-Perelli для каждого рейса и советы по сну, свету и кофеину, построенные по вашему ростеру; у каждого совета указан научный источник.</li>
+          <li><strong>Космическая радиация.</strong> Расчётная доза за каждый рейс.</li>
+          <li><strong>Проверка I'M SAFE</strong> перед вылетом.</li>
+        </ul>
+
+        <h2>Лимиты рабочего времени</h2>
+        <p>Crewops считает максимальное FDP, минимальный отдых и накопленный налёт по EASA ORO.FTL (также UK CAA и SHGM) и FAA Part 117. <strong>Российские нормы рабочего времени экипажей пока не поддерживаются</strong> — для них ориентируйтесь на свой ростер и службу планирования. Всё остальное — ростер, налёт, логбук, карта, усталость — работает независимо от норм.</p>
+
+        <h2>Уведомления NetLine об изменениях</h2>
+        <p>CrewLink может удерживать план, пока вы не подтвердите изменение ростера. В этом случае Crewops ничего не угадывает: показывает вам уведомление, и вы подтверждаете его сами в приложении — так же, как на портале. Приложение никогда не делает это за вас. После подтверждения приходит новый ростер.</p>
+
+        <h2>Код из письма JetXBit</h2>
+        <p>JetXBit присылает код на почту при каждом входе по паролю. Crewops хранит сессию портала на устройстве, поэтому код нужен при первом входе и снова — только когда портал завершит сессию, а не при каждом обновлении.</p>
+
+        <h2>Пароль и данные</h2>
+        <p>Пароль от портала хранится в защищённом хранилище телефона (Keychain на iPhone) и отправляется только на портал вашей авиакомпании, прямо с телефона. Сервера Crewops, где лежал бы ваш ростер, нет, и учётной записи тоже нет. Если авиакомпания не разрешает сторонним приложениям входить на портал, скачайте ростер в PDF — Crewops читает и его.</p>
+
+        <h2>Вопросы</h2>
+        <h3>Приложение на русском?</h3>
+        <p>Пока нет: интерфейс на английском, немецком, испанском, французском, итальянском, португальском и турецком. Ростер на русском портале читается без проблем.</p>
+        <h3>Это бесплатно?</h3>
+        <p>Импорт ростера, список рейсов, логбук и карта бесплатны. Автоматическое обновление ростера и часть расчётов входят в Crewops Pro — платную подписку в App Store или Google Play.</p>
+        <h3>Подходит для бортпроводников?</h3>
+        <p>Да. Бортпроводники видят тот же ростер, лимиты, отдых и усталость.</p>
+        <h3>Есть версия для Android?</h3>
+        <p>Да, в Google Play для Android 7.0 и новее, с той же синхронизацией ростера. Виджеты и синхронизация через iCloud есть только на iPhone.</p>
+
+        <p class="note" style="margin-top: 2.4em;">Hawk &amp; Mason Studios · обновлено 22 ноября 2026 · JetXBit, NetLine и CrewLink — продукты их владельцев; Crewops с ними не связан. <a href="mailto:hello@hawkmason.com">hello@hawkmason.com</a></p>
+        <p style="text-align: center; margin: 2em 0;">
+          <a class="store-pill store-pill--ios" href="https://apps.apple.com/ru/app/id6811512361" target="_blank" rel="noopener"><span class="store-kicker">Загрузите в</span><span class="store-name">App Store</span></a>
+          <a class="store-pill store-pill--play" href="https://play.google.com/store/apps/details?id=com.hakanaydin.roster&amp;hl=ru" target="_blank" rel="noopener"><span class="store-kicker">Доступно в</span><span class="store-name">Google Play</span></a>
+        </p>
+      </section>
+    </main>
+    <footer class="foot" style="border-top: 1px solid var(--w-line);">
+      <div class="foot-brand">
+        <img class="brand-mark" src="/assets/hawk-mason-mark.webp" alt="" width="477" height="621" />
+        <span class="brand-name">Hawk <span class="amp">&amp;</span> Mason Studios</span>
+      </div>
+      <nav class="foot-links" aria-label="Подвал">
+        <a href="/crewops">Crewops</a>
+        <a href="/crewops/faq" hreflang="en">Вопросы (англ.)</a>
+        <a href="/crewops-privacy" hreflang="en">Конфиденциальность (англ.)</a>
+        <a href="mailto:hello@hawkmason.com">Связаться</a>
+      </nav>
+      <p class="foot-legal">© 2026 Hawk &amp; Mason Studios. Все права защищены.</p>
+    </footer>
+  </body>
+</html>
